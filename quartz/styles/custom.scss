@@ -1,3 +1,31 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// black-on-transparent figures: black in light mode, white in dark mode
+:root[saved-theme="dark"] img.theme-figure {
+  filter: invert(1);
+}
+
+// small figures sit beside the text instead of on their own line
+img.inline-figure {
+  float: right;
+  margin: 0.25rem 0 0.75rem 1.5rem;
+  max-width: 45%;
+  height: auto;
+
+  &.left {
+    float: left;
+    margin: 0.25rem 1.5rem 0.75rem 0;
+  }
+
+  @media (max-width: 600px) {
+    &,
+    &.left {
+      float: none;
+      display: block;
+      margin: 1rem auto;
+      max-width: 100%;
+    }
+  }
+}

@@ -6,6 +6,7 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
+    Component.ExperimentalMode(),
     Component.Comments({
       provider: "giscus",
       options: {
